@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ĐỀ KIỂM TRA THÁNG – MÔN TIẾNG ANH LỚP 4</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e3a8a;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #1f2937;
+            --border: #e5e7eb;
+            --correct: #16a34a;
+            --incorrect: #dc2626;
+            --explain-bg: #eff6ff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+            font-size: 24px;
+        }
+
+        .meta-info {
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .student-info {
+            background-color: var(--explain-bg);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border: 1px solid #bfdbfe;
+        }
+
+        .student-info label {
+            font-weight: bold;
+            color: var(--primary-dark);
+        }
+
+        .student-info input {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-top: 8px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        #score-board {
+            display: none;
+            background-color: #dbeafe;
+            border: 2px solid var(--primary);
+            color: var(--primary-dark);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            color: var(--primary-dark);
+            border-left: 4px solid var(--primary);
+            padding-left: 10px;
+            margin-top: 30px;
+            margin-bottom: 10px;
+            font-size: 18px;
+            text-transform: uppercase;
+        }
+
+        .section-desc {
+            font-style: italic;
+            color: #4b5563;
+            margin-bottom: 15px;
+        }
+
+        .reading-box {
+            background-color: #f3f4f6;
+            border: 1px solid var(--border);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .question-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            background-color: #fff;
+        }
+
+        .q-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .options label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+
+        .options input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        input[type="text"].fill-input {
+            width: 100%;
+            max-width: 500px;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .no-copy {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        .explanation {
+            display: none;
+            margin-top: 12px;
+            padding: 12px 15px;
+            background-color: var(--explain-bg);
+            border-left: 4px solid var(--primary);
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .explanation p {
+            margin: 4px 0;
+        }
+
+        .status {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .status.correct { color: var(--correct); }
+        .status.incorrect { color: var(--incorrect); }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            margin: 30px auto 10px;
+            padding: 12px 20px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .error-msg {
+            color: var(--incorrect);
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>ĐỀ KIỂM TRA THÁNG – MÔN TIẾNG ANH LỚP 4</h1>
+        <div class="meta-info">Thời gian làm bài: 45 phút | Số câu hỏi: 50 câu</div>
+    </header>
+
+    <div class="student-info">
+        <label for="student-name">Họ và tên học sinh (*):</label>
+        <input type="text" id="student-name" placeholder="Nhập đầy đủ họ và tên trước khi làm bài...">
+    </div>
+
+    <div id="score-board"></div>
+    <div id="error-msg" class="error-msg">Vui lòng nhập Họ và tên trước khi nộp bài!</div>
+
+    <form id="test-form">
+        <div id="questions-container"></div>
+        <button type="button" class="btn-submit" onclick="submitTest()">NỘP BÀI VÀ XEM KẾT QUẢ</button>
+    </form>
+</div>
+
+<script>
+const quizData = [
+    // PART I
+    { id: 1, section: "I. CHOOSE THE ODD ONE OUT", secDesc: "Con hãy chọn một từ không cùng nhóm với ba từ còn lại nhé.", type: "mcq", text: "Choose the odd one out:", options: ["A. swim", "B. ride", "C. library", "D. cook"], correctAnswers: ["C"], exp: { ans: "C. library", rule: "Từ vựng Unit 5 & Unit 6.", expText: "Swim, ride và cook đều là động từ chỉ hoạt động. Library là danh từ chỉ địa điểm.", trans: "bơi – cưỡi – thư viện – nấu ăn" } },
+    { id: 2, section: "I. CHOOSE THE ODD ONE OUT", secDesc: "Con hãy chọn một từ không cùng nhóm với ba từ còn lại nhé.", type: "mcq", text: "Choose the odd one out:", options: ["A. Maths", "B. Friday", "C. English", "D. Science"], correctAnswers: ["B"], exp: { ans: "B. Friday", rule: "Từ vựng Unit 7.", expText: "Maths, English và Science là tên các môn học. Friday là thứ trong tuần.", trans: "Toán – Thứ Sáu – Tiếng Anh – Khoa học" } },
+    { id: 3, section: "I. CHOOSE THE ODD ONE OUT", secDesc: "Con hãy chọn một từ không cùng nhóm với ba từ còn lại nhé.", type: "mcq", text: "Choose the odd one out:", options: ["A. village", "B. mountain", "C. building", "D. city"], correctAnswers: ["C"], exp: { ans: "C. building", rule: "Từ vựng Unit 6.", expText: "Village, mountain và city là các địa danh hoặc đặc điểm địa lý tự nhiên/vùng hành chính. Building là một công trình nhân tạo.", trans: "ngôi làng – ngọn núi – tòa nhà – thành phố" } },
+    { id: 4, section: "I. CHOOSE THE ODD ONE OUT", secDesc: "Con hãy chọn một từ không cùng nhóm với ba từ còn lại nhé.", type: "mcq", text: "Choose the odd one out:", options: ["A. teeth", "B. feet", "C. children", "D. chicken"], correctAnswers: ["D"], exp: { ans: "D. chicken", rule: "Danh từ số nhiều bất quy tắc.", expText: "Teeth, feet và children là các danh từ số nhiều ở dạng biến đổi bất quy tắc. Chicken là danh từ ở dạng số ít.", trans: "những chiếc răng – những bàn chân – những đứa trẻ – con gà" } },
+    { id: 5, section: "I. CHOOSE THE ODD ONE OUT", secDesc: "Con hãy chọn một từ không cùng nhóm với ba từ còn lại nhé.", type: "mcq", text: "Choose the odd one out:", options: ["A. piano", "B. guitar", "C. football", "D. violin"], correctAnswers: ["C"], exp: { ans: "C. football", rule: "Từ vựng Unit 5.", expText: "Piano, guitar và violin là tên các loại nhạc cụ. Football là môn thể thao.", trans: "đàn piano – đàn ghi-ta – bóng đá – đàn vĩ cầm" } },
+
+    // PART II
+    { id: 6, section: "II. CHOOSE THE BEST ANSWER", secDesc: "Con hãy chọn đáp án đúng nhất (A, B, C hoặc D) để hoàn thành mỗi câu nhé.", type: "mcq", text: "_____ your brother play the guitar?", options: ["A. Do", "B. Are", "C. Can", "D. Is"], correctAnswers: ["C"], exp: { ans: "C. Can", rule: "Ngữ pháp Unit 5 – Cấu trúc hỏi về khả năng.", expText: "Hỏi về khả năng ai đó có thể làm gì ta dùng cấu trúc: Can + S + V(nguyên thể)?.", trans: "Anh/em trai của bạn có thể chơi đàn ghi-ta không?" } },
+    { id: 7, section: "II. CHOOSE THE BEST ANSWER", secDesc: "Con hãy chọn đáp án đúng nhất (A, B, C hoặc D) để hoàn thành mỗi câu nhé.", type: "mcq", text: "My school is _____ the village.", options: ["A. on", "B. at", "C. in", "D. to"], correctAnswers: ["C"], exp: { ans: "C. in", rule: "Giới từ chỉ địa điểm – Unit 6.", expText: "Ta dùng cụm in the village để nói về vị trí nằm trong một khu vực làng xã.", trans: "Trường của mình ở trong ngôi làng." } },
+    { id: 8, section: "II. CHOOSE THE BEST ANSWER", secDesc: "Con hãy chọn đáp án đúng nhất (A, B, C hoặc D) để hoàn thành mỗi câu nhé.", type: "mcq", text: "What _____ do you have on Friday?", options: ["A. subject", "B. subjects", "C. lesson", "D. class"], correctAnswers: ["B"], exp: { ans: "B. subjects", rule: "Ngữ pháp Unit 7 – Cấu trúc hỏi môn học.", expText: "Khi hỏi chung về các môn học trong một ngày, ta dùng danh từ số nhiều subjects.", trans: "Bạn có những môn học nào vào thứ Sáu?" } },
+    { id: 9, section: "II. CHOOSE THE BEST ANSWER", secDesc: "Con hãy chọn đáp án đúng nhất (A, B, C hoặc D) để hoàn thành mỗi câu nhé.", type: "mcq", text: "There are three _____ in the library.", options: ["A. child", "B. childs", "C. children", "D. childrens"], correctAnswers: ["C"], exp: { ans: "C. children", rule: "Danh từ số nhiều bất quy tắc.", expText: "Sau số đếm three phải dùng danh từ số nhiều. Child chuyển sang số nhiều đặc biệt là children.", trans: "Có ba đứa trẻ trong thư viện." } },
+    { id: 10, section: "II. CHOOSE THE BEST ANSWER", secDesc: "Con hãy chọn đáp án đúng nhất (A, B, C hoặc D) để hoàn thành mỗi câu nhé.", type: "mcq", text: "I can swim, _____ I can't ride a horse.", options: ["A. and", "B. but", "C. so", "D. because"], correctAnswers: ["B"], exp: { ans: "B. but", rule: "Liên từ nối – Unit 5.", expText: "Dùng but (nhưng) để nối hai vế có ý nghĩa trái ngược/đối lập nhau.", trans: "Mình có thể bơi, nhưng mình không thể cưỡi ngựa." } },
+    { id: 11, section: "II. CHOOSE THE BEST ANSWER", secDesc: "Con hãy chọn đáp án đúng nhất (A, B, C hoặc D) để hoàn thành mỗi câu nhé.", type: "mcq", text: "How many _____ are there at your school?", options: ["A. library", "B. librarys", "C. libraries", "D. a library"], correctAnswers: ["C"], exp: { ans: "C. libraries", rule: "Cấu trúc How many và danh từ số nhiều – Unit 6.", expText: "Sau How many là danh từ số nhiều. Từ library kết thúc bằng phụ âm + y, chuyển thành libraries.", trans: "Có bao nhiêu thư viện ở trường của bạn?" } },
+    { id: 12, section: "II. CHOOSE THE BEST ANSWER", secDesc: "Con hãy chọn đáp án đúng nhất (A, B, C hoặc D) để hoàn thành mỗi câu nhé.", type: "mcq", text: "There is _____ orange umbrella near the door.", options: ["A. a", "B. an", "C. two", "D. some"], correctAnswers: ["B"], exp: { ans: "B. an", rule: "Mạo từ a/an.", expText: "There is đi với danh từ số ít. Từ đứng ngay sau mạo từ là orange, bắt đầu bằng nguyên âm (/ɒ/) nên dùng an.", trans: "Có một chiếc ô màu cam gần cửa." } },
+    { id: 13, section: "II. CHOOSE THE BEST ANSWER", secDesc: "Con hãy chọn đáp án đúng nhất (A, B, C hoặc D) để hoàn thành mỗi câu nhé.", type: "mcq", text: "Mary likes working with numbers. Her favourite subject is _____.", options: ["A. Art", "B. Maths", "C. Vietnamese", "D. Music"], correctAnswers: ["B"], exp: { ans: "B. Maths", rule: "Từ vựng Unit 7 và đọc hiểu ngữ cảnh.", expText: "Thích làm việc với các con số (working with numbers) tương ứng với môn Toán (Maths).", trans: "Mary thích làm việc với các con số. Môn học yêu thích của cô ấy là môn Toán." } },
+    { id: 14, section: "II. CHOOSE THE BEST ANSWER", secDesc: "Con hãy chọn đáp án đúng nhất (A, B, C hoặc D) để hoàn thành mỗi câu nhé.", type: "mcq", text: "My brother has two _____ and three books in his bag.", options: ["A. box", "B. boxs", "C. boxes", "D. boxies"], correctAnswers: ["C"], exp: { ans: "C. boxes", rule: "Quy tắc danh từ số nhiều đuôi -x.", expText: "Sau two cần danh từ số nhiều. Các danh từ kết thúc bằng đuôi -x khi sang số nhiều ta thêm -es (box -> boxes).", trans: "Anh/em trai tôi có hai chiếc hộp và ba quyển sách trong cặp." } },
+    { id: 15, section: "II. CHOOSE THE BEST ANSWER", secDesc: "Con hãy chọn đáp án đúng nhất (A, B, C hoặc D) để hoàn thành mỗi câu nhé.", type: "mcq", text: "_____ your school have a garden?", options: ["A. Do", "B. Does", "C. Is", "D. Are"], correctAnswers: ["B"], exp: { ans: "B. Does", rule: "Trợ động từ trong câu hỏi Yes/No – Unit 6.", expText: "Chủ ngữ your school là danh từ số ít, đi với trợ động từ Does khi hỏi với động từ thường have.", trans: "Trường của bạn có một khu vườn không?" } },
+    { id: 16, section: "II. CHOOSE THE BEST ANSWER", secDesc: "Con hãy chọn đáp án đúng nhất (A, B, C hoặc D) để hoàn thành mỗi câu nhé.", type: "mcq", text: "My sister has three _____ in her notebook.", options: ["A. storys", "B. stories", "C. storyes", "D. story"], correctAnswers: ["B"], exp: { ans: "B. stories", rule: "Quy tắc danh từ số nhiều đuôi phụ âm + -y.", expText: "Sau số đếm three cần danh từ số nhiều. Story kết thúc bằng phụ âm + y, đổi y thành i rồi thêm -es thành stories.", trans: "Chị/em gái tôi có ba câu chuyện trong sổ tay." } },
+    { id: 17, section: "II. CHOOSE THE BEST ANSWER", secDesc: "Con hãy chọn đáp án đúng nhất (A, B, C hoặc D) để hoàn thành mỗi câu nhé.", type: "mcq", text: "There _____ two computer rooms and one library at my school.", options: ["A. is", "B. are", "C. am", "D. be"], correctAnswers: ["B"], exp: { ans: "B. are", rule: "Cấu trúc There is / There are – Unit 6.", expText: "Danh từ đứng ngay sau khoảng trống là two computer rooms ở dạng số nhiều nên dùng are.", trans: "Có hai phòng máy tính và một thư viện ở trường của mình." } },
+    { id: 18, section: "II. CHOOSE THE BEST ANSWER", secDesc: "Con hãy chọn đáp án đúng nhất (A, B, C hoặc D) để hoàn thành mỗi câu nhé.", type: "mcq", text: "Peter has English and Art _____ Mondays.", options: ["A. at", "B. in", "C. on", "D. from"], correctAnswers: ["C"], exp: { ans: "C. on", rule: "Giới từ chỉ thời gian – Unit 7.", expText: "Trước tên các thứ trong tuần (Mondays) luôn sử dụng giới từ on.", trans: "Peter có môn Tiếng Anh và Mỹ thuật vào các ngày thứ Hai." } },
+    { id: 19, section: "II. CHOOSE THE BEST ANSWER", secDesc: "Con hãy chọn đáp án đúng nhất (A, B, C hoặc D) để hoàn thành mỗi câu nhé.", type: "mcq", text: "My sister can _____ badminton, but she can't _____ football.", options: ["A. plays / plays", "B. play / play", "C. play / plays", "D. plays / play"], correctAnswers: ["B"], exp: { ans: "B. play / play", rule: "Động từ khuyết thiếu Can / Can't – Unit 5.", expText: "Sau can và can't, động từ luôn giữ ở dạng nguyên thể không chia (play).", trans: "Chị/em gái tôi có thể chơi cầu lông, nhưng cô ấy không thể chơi bóng đá." } },
+    { id: 20, section: "II. CHOOSE THE BEST ANSWER", secDesc: "Con hãy chọn đáp án đúng nhất (A, B, C hoặc D) để hoàn thành mỗi câu nhé.", type: "mcq", text: "A: Does your school have a library?<br>B: _____", options: ["A. Yes, it does.", "B. Yes, there are.", "C. No, it don't.", "D. Yes, they do."], correctAnswers: ["A"], exp: { ans: "A. Yes, it does.", rule: "Trả lời câu hỏi Yes/No với Does – Unit 6.", expText: "Câu hỏi Does your school...? có câu trả lời khẳng định ngắn là Yes, it does.", trans: "A: Trường của bạn có thư viện không? - B: Có, trường mình có." } },
+
+    // PART III
+    { id: 21, section: "III. UNSCRAMBLE THE WORDS", secDesc: "Con hãy sắp xếp lại các chữ cái đang bị đảo lộn để tạo thành một từ đúng nhé.", type: "fill", text: "p / l / y / g / r / o / u / n / d / a", correctAnswers: ["playground"], noCopy: true, exp: { ans: "playground", rule: "Từ vựng Unit 6.", expText: "Ghép các chữ cái thành từ chỉ khu vực ở trường học.", trans: "sân chơi" } },
+    { id: 22, section: "III. UNSCRAMBLE THE WORDS", secDesc: "Con hãy sắp xếp lại các chữ cái đang bị đảo lộn để tạo thành một từ đúng nhé.", type: "fill", text: "m / o / u / n / t / i / a / n", correctAnswers: ["mountain"], noCopy: true, exp: { ans: "mountain", rule: "Từ vựng Unit 6.", expText: "Ghép các chữ cái thành từ chỉ địa danh tự nhiên.", trans: "ngọn núi" } },
+    { id: 23, section: "III. UNSCRAMBLE THE WORDS", secDesc: "Con hãy sắp xếp lại các chữ cái đang bị đảo lộn để tạo thành một từ đúng nhé.", type: "fill", text: "j / u / s / b / e / t / c", correctAnswers: ["subject"], noCopy: true, exp: { ans: "subject", rule: "Từ vựng Unit 7.", expText: "Ghép các chữ cái thành từ chỉ môn học.", trans: "môn học" } },
+    { id: 24, section: "III. UNSCRAMBLE THE WORDS", secDesc: "Con hãy sắp xếp lại các chữ cái đang bị đảo lộn để tạo thành một từ đúng nhé.", type: "fill", text: "t / m / o / t / o / e / a / s", correctAnswers: ["tomatoes"], noCopy: true, exp: { ans: "tomatoes", rule: "Danh từ số nhiều.", expText: "Ghép các chữ cái thành dạng số nhiều của tomato.", trans: "những quả cà chua" } },
+    { id: 25, section: "III. UNSCRAMBLE THE WORDS", secDesc: "Con hãy sắp xếp lại các chữ cái đang bị đảo lộn để tạo thành một từ đúng nhé.", type: "fill", text: "a / r / d / g / e / n", correctAnswers: ["garden"], noCopy: true, exp: { ans: "garden", rule: "Từ vựng Unit 6.", expText: "Ghép các chữ cái thành từ chỉ khuôn viên nhà/trường.", trans: "khu vườn" } },
+
+    // PART IV
+    { id: 26, section: "IV. FIND THE MISTAKE", secDesc: "Trong mỗi câu dưới đây có một lỗi sai. Con hãy chọn đáp án A, B, C hoặc D chứa từ bị sai nhé.", type: "mcq", text: "My sister can <u>plays</u> the piano.<br>A. sister &nbsp;&nbsp;&nbsp; B. can &nbsp;&nbsp;&nbsp; C. plays &nbsp;&nbsp;&nbsp; D. piano", options: ["A", "B", "C", "D"], correctAnswers: ["C"], exp: { ans: "C. plays (Sửa lại: play)", rule: "Cấu trúc Can + V nguyên thể – Unit 5.", expText: "Sau động từ khuyết thiếu can, động từ phải ở dạng nguyên thể. plays chia thừa -s.", trans: "Chị/em gái tôi có thể chơi đàn piano." } },
+    { id: 27, section: "IV. FIND THE MISTAKE", secDesc: "Trong mỗi câu dưới đây có một lỗi sai. Con hãy chọn đáp án A, B, C hoặc D chứa từ bị sai nhé.", type: "mcq", text: "There <u>is</u> three books on the desk.<br>A. is &nbsp;&nbsp;&nbsp; B. three &nbsp;&nbsp;&nbsp; C. books &nbsp;&nbsp;&nbsp; D. desk", options: ["A", "B", "C", "D"], correctAnswers: ["A"], exp: { ans: "A. is (Sửa lại: are)", rule: "Cấu trúc There is / There are.", expText: "three books là danh từ số nhiều, động từ to-be phải dùng are.", trans: "Có ba quyển sách ở trên bàn." } },
+    { id: 28, section: "IV. FIND THE MISTAKE", secDesc: "Trong mỗi câu dưới đây có một lỗi sai. Con hãy chọn đáp án A, B, C hoặc D chứa từ bị sai nhé.", type: "mcq", text: "My teacher has two <u>childs</u> and three books on her desk.<br>A. teacher &nbsp;&nbsp;&nbsp; B. childs &nbsp;&nbsp;&nbsp; C. books &nbsp;&nbsp;&nbsp; D. desk", options: ["A", "B", "C", "D"], correctAnswers: ["B"], exp: { ans: "B. childs (Sửa lại: children)", rule: "Danh từ số nhiều bất quy tắc.", expText: "Danh từ child có dạng số nhiều bất quy tắc là children, không viết là childs.", trans: "Cô giáo của tôi có hai đứa con và ba quyển sách trên bàn làm việc." } },
+    { id: 29, section: "IV. FIND THE MISTAKE", secDesc: "Trong mỗi câu dưới đây có một lỗi sai. Con hãy chọn đáp án A, B, C hoặc D chứa từ bị sai nhé.", type: "mcq", text: "There are two <u>librarys</u> at my school.<br>A. are &nbsp;&nbsp;&nbsp; B. two &nbsp;&nbsp;&nbsp; C. librarys &nbsp;&nbsp;&nbsp; D. school", options: ["A", "B", "C", "D"], correctAnswers: ["C"], exp: { ans: "C. librarys (Sửa lại: libraries)", rule: "Quy tắc chính tả danh từ số nhiều.", expText: "library kết thúc bằng phụ âm + y, khi đổi sang số nhiều phải thành libraries.", trans: "Có hai thư viện ở trường của mình." } },
+    { id: 30, section: "IV. FIND THE MISTAKE", secDesc: "Trong mỗi câu dưới đây có một lỗi sai. Con hãy chọn đáp án A, B, C hoặc D chứa từ bị sai nhé.", type: "mcq", text: "There are many <u>potatos</u> and tomatoes in the garden.<br>A. are &nbsp;&nbsp;&nbsp; B. potatos &nbsp;&nbsp;&nbsp; C. tomatoes &nbsp;&nbsp;&nbsp; D. garden", options: ["A", "B", "C", "D"], correctAnswers: ["B"], exp: { ans: "B. potatos (Sửa lại: potatoes)", rule: "Quy tắc danh từ số nhiều đuôi -o.", expText: "Danh từ potato khi chuyển sang số nhiều phải thêm -es thành potatoes.", trans: "Có nhiều khoai tây và cà chua trong vườn." } },
+
+    // PART V
+    { id: 31, section: "V. REORDER THE WORDS/PHRASES TO MAKE COMPLETE SENTENCES", secDesc: "Con hãy sắp xếp các từ/cụm từ thành câu hoàn chỉnh nhé.", type: "fill", text: "can / play / you / the / guitar / ?", correctAnswers: ["Can you play the guitar?", "Can you play the guitar"], noCopy: true, exp: { ans: "Can you play the guitar?", rule: "Cấu trúc câu hỏi khả năng – Unit 5.", expText: "Đưa động từ khuyết thiếu Can lên đầu câu: Can + S + V(nguyên thể) + O?.", trans: "Bạn có thể chơi đàn ghi-ta không?" } },
+    { id: 32, section: "V. REORDER THE WORDS/PHRASES TO MAKE COMPLETE SENTENCES", secDesc: "Con hãy sắp xếp các từ/cụm từ thành câu hoàn chỉnh nhé.", type: "fill", text: "school / my / is / in / the / city / .", correctAnswers: ["My school is in the city.", "My school is in the city"], noCopy: true, exp: { ans: "My school is in the city.", rule: "Cấu trúc chỉ vị trí trường học – Unit 6.", expText: "Cấu trúc S + is + in + location.", trans: "Trường của mình ở thành phố." } },
+    { id: 33, section: "V. REORDER THE WORDS/PHRASES TO MAKE COMPLETE SENTENCES", secDesc: "Con hãy sắp xếp các từ/cụm từ thành câu hoàn chỉnh nhé.", type: "fill", text: "subjects / do / on / you / what / have / Fridays / and / Mondays / ?", correctAnswers: ["What subjects do you have on Mondays and Fridays?", "What subjects do you have on Fridays and Mondays?", "What subjects do you have on Mondays and Fridays", "What subjects do you have on Fridays and Mondays"], noCopy: true, exp: { ans: "What subjects do you have on Mondays and Fridays?", rule: "Cấu trúc câu hỏi thời khóa biểu – Unit 7.", expText: "Cấu trúc: What subjects + do + S + have + on + [ngày trong tuần]?.", trans: "Bạn có những môn học nào vào thứ Hai và thứ Sáu?" } },
+    { id: 34, section: "V. REORDER THE WORDS/PHRASES TO MAKE COMPLETE SENTENCES", secDesc: "Con hãy sắp xếp các từ/cụm từ thành câu hoàn chỉnh nhé.", type: "fill", text: "there / are / four / boys / in / the / playground / .", correctAnswers: ["There are four boys in the playground.", "There are four boys in the playground"], noCopy: true, exp: { ans: "There are four boys in the playground.", rule: "Cấu trúc There are.", expText: "Cấu trúc There are + danh từ số nhiều + vị trí.", trans: "Có bốn cậu bé ở sân chơi." } },
+    { id: 35, section: "V. REORDER THE WORDS/PHRASES TO MAKE COMPLETE SENTENCES", secDesc: "Con hãy sắp xếp các từ/cụm từ thành câu hoàn chỉnh nhé.", type: "fill", text: "can / but / I / swim / can't / ride / a / horse / I / .", correctAnswers: ["I can swim but I can't ride a horse.", "I can't ride a horse but I can swim.", "I can swim but I can't ride a horse", "I can't ride a horse but I can swim"], noCopy: true, exp: { ans: "I can swim but I can't ride a horse.", rule: "Câu ghép với liên từ but – Unit 5.", expText: "Nối hai mệnh đề thể hiện khả năng trái ngược bằng but.", trans: "Mình có thể bơi nhưng mình không thể cưỡi ngựa." } },
+    { id: 36, section: "V. REORDER THE WORDS/PHRASES TO MAKE COMPLETE SENTENCES", secDesc: "Con hãy sắp xếp các từ/cụm từ thành câu hoàn chỉnh nhé.", type: "fill", text: "many / are / there / how / libraries / at / your / school / ?", correctAnswers: ["How many libraries are there at your school?", "How many libraries are there at your school"], noCopy: true, exp: { ans: "How many libraries are there at your school?", rule: "Câu hỏi số lượng với How many – Unit 6.", expText: "Cấu trúc: How many + N(số nhiều) + are there + vị trí?.", trans: "Có bao nhiêu thư viện ở trường của bạn?" } },
+    { id: 37, section: "V. REORDER THE WORDS/PHRASES TO MAKE COMPLETE SENTENCES", secDesc: "Con hãy sắp xếp các từ/cụm từ thành câu hoàn chỉnh nhé.", type: "fill", text: "brother / my / play / can / piano / the / but / cannot / he / swim / .", correctAnswers: ["My brother can play the piano but he cannot swim.", "My brother cannot swim but he can play the piano.", "My brother can play the piano but he cannot swim", "My brother cannot swim but he can play the piano"], noCopy: true, exp: { ans: "My brother can play the piano but he cannot swim.", rule: "Câu ghép chỉ khả năng tương phản.", expText: "Ghép hai vế câu bằng but (cannot tương đương can't).", trans: "Anh/em trai tôi có thể chơi đàn piano nhưng anh ấy không thể bơi." } },
+    { id: 38, section: "V. REORDER THE WORDS/PHRASES TO MAKE COMPLETE SENTENCES", secDesc: "Con hãy sắp xếp các từ/cụm từ thành câu hoàn chỉnh nhé.", type: "fill", text: "there / are / two / libraries / and / a / computer / room / at / my / school / .", correctAnswers: ["There are two libraries and a computer room at my school.", "There are a computer room and two libraries at my school.", "There are two libraries and a computer room at my school", "There are a computer room and two libraries at my school"], noCopy: true, exp: { ans: "There are two libraries and a computer room at my school.", rule: "Cấu trúc There are liệt kê danh từ – Unit 6.", expText: "Dùng There are để liệt kê cơ sở vật chất của trường.", trans: "Có hai thư viện và một phòng máy tính ở trường của mình." } },
+    { id: 39, section: "V. REORDER THE WORDS/PHRASES TO MAKE COMPLETE SENTENCES", secDesc: "Con hãy sắp xếp các từ/cụm từ thành câu hoàn chỉnh nhé.", type: "fill", text: "does / your / have / school / a / playground / ?", correctAnswers: ["Does your school have a playground?", "Does your school have a playground"], noCopy: true, exp: { ans: "Does your school have a playground?", rule: "Câu hỏi Yes/No với Does – Unit 6.", expText: "Cấu trúc: Does + S(số ít) + have + a/an + N?.", trans: "Trường của bạn có sân chơi không?" } },
+    { id: 40, section: "V. REORDER THE WORDS/PHRASES TO MAKE COMPLETE SENTENCES", secDesc: "Con hãy sắp xếp các từ/cụm từ thành câu hoàn chỉnh nhé.", type: "fill", text: "favourite / subjects / English / and / my / are / Maths / because / they / are / fun / .", correctAnswers: ["My favourite subjects are English and Maths because they are fun.", "My favourite subjects are Maths and English because they are fun.", "My favourite subjects are English and Maths because they are fun", "My favourite subjects are Maths and English because they are fun"], noCopy: true, exp: { ans: "My favourite subjects are English and Maths because they are fun.", rule: "Cấu trúc nêu môn học yêu thích và giải thích lý do – Unit 7.", expText: "Mệnh đề chính chỉ sở thích ghép với mệnh đề giải thích bằng because.", trans: "Các môn học yêu thích của mình là Tiếng Anh và Toán vì chúng rất thú vị." } },
+
+    // PART VI
+    { 
+        id: 41, 
+        section: "VI. READ AND DECIDE WHETHER THESE SENTENCES ARE TRUE (T) OR FALSE (F)", 
+        secDesc: "Con hãy đọc đoạn văn và chọn Đúng (T) hoặc Sai (F) cho mỗi câu bên dưới nhé.", 
+        readingText: "Hello, I am Ben. I study at a small school in the village. My school has two buildings, one library and a large playground. Today is Thursday. I have Maths, English and Science. English is my favourite subject. At break time, I can play football, but I can't swim.",
+        type: "mcq", 
+        text: "Ben's school is in the city.", 
+        options: ["T", "F"], 
+        correctAnswers: ["F"], 
+        exp: { ans: "F (False)", rule: "Đọc hiểu thông tin chi tiết.", expText: "Trong đoạn văn Ben viết: \"I study at a small school in the village.\" (ở làng, không phải thành phố).", trans: "Trường của Ben ở thành phố. -> Sai" } 
+    },
+    { id: 42, section: "VI. READ AND DECIDE WHETHER THESE SENTENCES ARE TRUE (T) OR FALSE (F)", secDesc: "Con hãy đọc đoạn văn và chọn Đúng (T) hoặc Sai (F) cho mỗi câu bên dưới nhé.", type: "mcq", text: "There are two buildings at Ben's school.", options: ["T", "F"], correctAnswers: ["T"], exp: { ans: "T (True)", rule: "Đọc hiểu số lượng.", expText: "Trong đoạn văn ghi rõ: \"My school has two buildings...\".", trans: "Có hai tòa nhà ở trường của Ben. -> Đúng" } },
+    { id: 43, section: "VI. READ AND DECIDE WHETHER THESE SENTENCES ARE TRUE (T) OR FALSE (F)", secDesc: "Con hãy đọc đoạn văn và chọn Đúng (T) hoặc Sai (F) cho mỗi câu bên dưới nhé.", type: "mcq", text: "Ben has Art on Thursday.", options: ["T", "F"], correctAnswers: ["F"], exp: { ans: "F (False)", rule: "Đọc hiểu thời khóa biểu.", expText: "Trong đoạn văn Ben ghi: \"I have Maths, English and Science.\" (không có môn Art).", trans: "Ben có môn Mỹ thuật vào thứ Năm. -> Sai" } },
+    { id: 44, section: "VI. READ AND DECIDE WHETHER THESE SENTENCES ARE TRUE (T) OR FALSE (F)", secDesc: "Con hãy đọc đoạn văn và chọn Đúng (T) hoặc Sai (F) cho mỗi câu bên dưới nhé.", type: "mcq", text: "English is Ben's favourite subject.", options: ["T", "F"], correctAnswers: ["T"], exp: { ans: "T (True)", rule: "Đọc hiểu chi tiết.", expText: "Đoạn văn có câu: \"English is my favourite subject.\".", trans: "Tiếng Anh là môn học yêu thích của Ben. -> Đúng" } },
+    { id: 45, section: "VI. READ AND DECIDE WHETHER THESE SENTENCES ARE TRUE (T) OR FALSE (F)", secDesc: "Con hãy đọc đoạn văn và chọn Đúng (T) hoặc Sai (F) cho mỗi câu bên dưới nhé.", type: "mcq", text: "Ben can swim and play football at break time.", options: ["T", "F"], correctAnswers: ["F"], exp: { ans: "F (False)", rule: "Đọc hiểu khả năng (Can/Can't).", expText: "Trong bài Ben nói: \"I can play football, BUT I can't swim.\" (Ben không thể bơi).", trans: "Ben có thể bơi và chơi bóng đá vào giờ ra chơi. -> Sai" } },
+
+    // PART VII
+    { 
+        id: 46, 
+        section: "VII. READ AND COMPLETE THE QUESTIONS", 
+        secDesc: "Con hãy đọc đoạn văn và điền từ thích hợp vào chỗ trống để hoàn thành các câu bên dưới nhé.", 
+        readingText: "Hi, I am Lucy. I study at a big school in the city. There are three buildings, two libraries and a large playground at my school. Today is Tuesday. I have English, Maths and Art. My favourite subject is Art. At break time, I can play badminton, but I can't ride a bike. I have four English books in my school bag.",
+        type: "fill", 
+        text: "Where is Lucy's school?<br>→ It is in the __________.", 
+        correctAnswers: ["city"], 
+        noCopy: true,
+        exp: { ans: "city", rule: "Đọc hiểu thông tin vị trí.", expText: "Căn cứ vào bài đọc: \"I study at a big school in the city.\".", trans: "Trường của Lucy ở đâu? – Trường ở thành phố." } 
+    },
+    { id: 47, section: "VII. READ AND COMPLETE THE QUESTIONS", secDesc: "Con hãy đọc đoạn văn và điền từ thích hợp vào chỗ trống để hoàn thành các câu bên dưới nhé.", type: "fill", text: "How many __________ are there at Lucy's school?<br>→ There are two.", correctAnswers: ["libraries"], noCopy: true, exp: { ans: "libraries", rule: "Đọc hiểu kết hợp cấu trúc How many.", expText: "Đối chiếu câu trả lời \"There are two\" với đoạn văn: \"two libraries\", từ còn thiếu là libraries.", trans: "Có bao nhiêu thư viện ở trường của Lucy? – Có hai thư viện." } },
+    { id: 48, section: "VII. READ AND COMPLETE THE QUESTIONS", secDesc: "Con hãy đọc đoạn văn và điền từ thích hợp vào chỗ trống để hoàn thành các câu bên dưới nhé.", type: "fill", text: "What __________ does Lucy have on Tuesday?<br>→ She has English, Maths and Art.", correctAnswers: ["subjects"], noCopy: true, exp: { ans: "subjects", rule: "Câu hỏi về môn học.", expText: "Câu trả lời liệt kê các môn học (English, Maths, Art), do đó từ nghi vấn cần điền là subjects.", trans: "Lucy có những môn học gì vào thứ Ba? – Cô ấy có môn Tiếng Anh, Toán và Mỹ thuật." } },
+    { id: 49, section: "VII. READ AND COMPLETE THE QUESTIONS", secDesc: "Con hãy đọc đoạn văn và điền từ thích hợp vào chỗ trống để hoàn thành các câu bên dưới nhé.", type: "fill", text: "What is Lucy's favourite __________?<br>→ It is Art.", correctAnswers: ["subject"], noCopy: true, exp: { ans: "subject", rule: "Hỏi về môn học yêu thích.", expText: "Trong bài ghi: \"My favourite subject is Art.\", từ cần điền là subject.", trans: "Môn học yêu thích của Lucy là gì? – Là môn Mỹ thuật." } },
+    { id: 50, section: "VII. READ AND COMPLETE THE QUESTIONS", secDesc: "Con hãy đọc đoạn văn và điền từ thích hợp vào chỗ trống để hoàn thành các câu bên dưới nhé.", type: "fill", text: "How many English __________ does Lucy have in her school bag?<br>→ She has four.", correctAnswers: ["books"], noCopy: true, exp: { ans: "books", rule: "Đọc hiểu số lượng đồ vật.", expText: "Căn cứ câu trong đoạn văn: \"I have four English books in my school bag.\", từ cần điền là books.", trans: "Lucy có bao nhiêu quyển sách Tiếng Anh trong cặp? – Cô ấy có bốn quyển." } }
+];
+
+function renderQuiz() {
+    const container = document.getElementById('questions-container');
+    let currentSection = "";
+
+    quizData.forEach((q) => {
+        if (q.section !== currentSection) {
+            currentSection = q.section;
+            
+            const secTitle = document.createElement('div');
+            secTitle.className = 'section-title';
+            secTitle.innerText = currentSection;
+            container.appendChild(secTitle);
+
+            if (q.secDesc) {
+                const secDesc = document.createElement('div');
+                secDesc.className = 'section-desc';
+                secDesc.innerText = q.secDesc;
+                container.appendChild(secDesc);
+            }
+        }
+
+        if (q.readingText) {
+            const readingBox = document.createElement('div');
+            readingBox.className = 'reading-box no-copy';
+            readingBox.innerHTML = `<strong>Đoạn văn bài đọc:</strong><br>${q.readingText}`;
+            container.appendChild(readingBox);
+        }
+
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = `q-card-${q.id}`;
+
+        let textClass = q.noCopy ? "q-title no-copy" : "q-title";
+        let html = `<div class="${textClass}">Câu ${q.id}: ${q.text}</div>`;
+
+        if (q.type === "mcq") {
+            html += `<div class="options">`;
+            q.options.forEach(opt => {
+                const letter = opt.charAt(0);
+                html += `
+                    <label>
+                        <input type="radio" name="q${q.id}" value="${letter}">
+                        ${opt}
+                    </label>
+                `;
+            });
+            html += `</div>`;
+        } else {
+            html += `
+                <div>
+                    <input type="text" class="fill-input" name="q${q.id}" placeholder="Nhập câu trả lời của con ở đây..." autocomplete="off">
+                </div>
+            `;
+        }
+
+        html += `
+            <div class="explanation" id="exp-${q.id}">
+                <div class="status" id="status-${q.id}"></div>
+                <p><strong>Đáp án đúng:</strong> ${q.exp.ans}</p>
+                ${q.exp.rule ? `<p><strong>Kiến thức áp dụng:</strong> ${q.exp.rule}</p>` : ''}
+                ${q.exp.expText ? `<p><strong>Giải thích:</strong> ${q.exp.expText}</p>` : ''}
+                ${q.exp.trans ? `<p><strong>Dịch nghĩa:</strong> ${q.exp.trans}</p>` : ''}
+            </div>
+        `;
+
+        card.innerHTML = html;
+        container.appendChild(card);
+    });
+
+    // Chống copy/paste/contextmenu cho bài cần tự gõ
+    document.querySelectorAll('.no-copy').forEach(el => {
+        el.addEventListener('copy', e => e.preventDefault());
+        el.addEventListener('cut', e => e.preventDefault());
+        el.addEventListener('contextmenu', e => e.preventDefault());
+    });
+
+    document.querySelectorAll('.fill-input').forEach(input => {
+        input.addEventListener('paste', e => e.preventDefault());
+    });
+}
+
+function normalizeString(str) {
+    if (!str) return "";
+    return str.toString().trim().toLowerCase()
+        .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, "") // Loại bỏ dấu câu
+        .replace(/\s+/g, " "); // Thu gọn khoảng trắng thừa
+}
+
+function submitTest() {
+    const studentName = document.getElementById('student-name').value.trim();
+    const errorMsg = document.getElementById('error-msg');
+
+    if (!studentName) {
+        errorMsg.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+    }
+    errorMsg.style.display = 'none';
+
+    let score = 0;
+
+    quizData.forEach(q => {
+        let userAns = "";
+        if (q.type === "mcq") {
+            const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+            if (selected) userAns = selected.value;
+        } else {
+            const input = document.querySelector(`input[name="q${q.id}"]`);
+            if (input) userAns = input.value;
+        }
+
+        const normalizedUser = normalizeString(userAns);
+        const isCorrect = q.correctAnswers.some(ans => normalizeString(ans) === normalizedUser);
+
+        const statusEl = document.getElementById(`status-${q.id}`);
+        if (isCorrect) {
+            score++;
+            statusEl.className = "status correct";
+            statusEl.innerText = "✓ CHÍNH XÁC";
+        } else {
+            statusEl.className = "status incorrect";
+            statusEl.innerText = `✗ SAI (Bạn chọn/nhập: ${userAns || "Bỏ trống"})`;
+        }
+
+        document.getElementById(`exp-${q.id}`).style.display = 'block';
+    });
+
+    // Khóa form không cho chỉnh sửa
+    const formElements = document.getElementById('test-form').elements;
+    for (let i = 0; i < formElements.length; i++) {
+        formElements[i].disabled = true;
+    }
+    document.getElementById('student-name').disabled = true;
+
+    // Hiển thị điểm số ngay dưới phần thông tin học sinh
+    const scoreBoard = document.getElementById('score-board');
+    scoreBoard.style.display = 'block';
+    scoreBoard.innerHTML = `Học sinh: ${studentName}<br>KẾT QUẢ: ${score} / ${quizData.length} ĐIỂM (${(score / quizData.length * 10).toFixed(2)}/10 điểm)`;
+
+    // Cuộn lên đầu trang
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+window.onload = renderQuiz;
+</script>
+
+</body>
+</html>
